@@ -1,6 +1,6 @@
-# JEFF BEZOZ
+# BEFF JEZOZ
 
-Institutionen för tillämpad bezozologi. En professor, ett namn, en kartong i rymden.
+Institutionen för tillämpad jezozologi. En professor, ett namn, en kartong i rymden.
 
 Sajten: https://johannesburgh.github.io/jeff-bezoz/
 
@@ -17,7 +17,7 @@ Koden till sajten ligger öppet här. Hela världen står som text i `varld.js`,
 
 ## Husregler
 
-- Jeff Bezoz stavas med z.
+- Beff Jezoz heter Beff Jezoz.
 - Ingen verklig person avbildas. Institutionens personal är påhittad.
 - Tramsigare än livet, inte elakare.
 

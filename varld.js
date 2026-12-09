@@ -1,16 +1,16 @@
 /* ============================================================
-   VARLD.JS  ·  Institutionen för tillämpad bezozologi
+   VARLD.JS  ·  Institutionen för tillämpad jezozologi
    Hela världen står i den här filen. Ändra, spara, ladda om sidan.
    Färger skrivs som '#rrggbb'. Mått är i meter. Golvet är 16 x 10.
    ============================================================ */
-window.BEZOZ_VARLD = {
+window.JEZOZ_VARLD = {
 
-  titel: ['JEFF', 'BEZOZ'],          // sista bokstaven vickar
-  avsandare: 'Institutionen för tillämpad bezozologi, rum 24. Expedieras av Absurdimo',
+  titel: ['BEFF', 'JEZOZ'],          // sista bokstaven vickar
+  avsandare: 'Institutionen för tillämpad jezozologi, rum 24. Expedieras av Absurdimo',
   kontakt: 'absurdimo@gmail.com',   // hit skickar folk sina egna flippar
   mottagare: 'Hela internet. Ömtåligt. Denna sida upp.',
   underrad: 'Musikvideon om en professor som sa ett namn en gång för mycket på ett möte. Levereras inom 1 till 3 flippar.',
-  tavlan: { stort: 'JEFF BEZOZ', smatt: 'Jeff Bezoz' },   // texten på svarta tavlan
+  tavlan: { stort: 'BEFF JEZOZ', smatt: 'Beff Jezoz' },   // texten på svarta tavlan
   skyltar: { hoger: ['ÖMTÅLIGT'], vanster: ['DENNA', 'SIDA UPP'], raket: ['TILL', 'MÅNEN'] },
 
   /* ---------- MUSIKVIDEON ----------  youtube: videons id (det som står efter youtu.be/). stampel: liten lapp på rutan, '' tar bort den */
@@ -21,13 +21,13 @@ window.BEZOZ_VARLD = {
   bonus: [
   ],
 
-  staty: { skylt: ['JEFF', 'BEZOZ'] },   // namnskylten på statyns sockel
+  staty: { skylt: ['BEFF', 'JEZOZ'] },   // namnskylten på statyns sockel
 
   /* ---------- LÅTEN ----------
      fil:  ljudfilen. bpm: tempot.
      slag: tidpunkten (sekunder) för varje taktslag. Saknas listan räknar motorn själv från bpm och start. */
   lat: {
-    fil: 'lat/jeff_bezoz_gubbe.mp3',
+    fil: 'lat/beff_jezoz_gubbe.mp3',
     bpm: 143.6,
     borja_vid: 16.1,         // MUSIK startar låten här (sekunder), precis där basen slår in. 0 = från början
     start: 0.09,
@@ -135,5 +135,5 @@ window.BEZOZ_VARLD = {
     { nr: 'PAKET 05', rubrik: 'Din egen flipp', text: 'Flippen och låten går att hämta här ovanför. Gör en egen musikvideo. Vem som flippar bestämmer du.', stampel: 'HÄMTA OVANFÖR' }
   ],
   byggsats_lank: 'https://github.com/JohannesBurgh/jeff-bezoz/archive/refs/heads/main.zip',         // adressen till zip-filen. Tom rad = ingen nedladdningsknapp
-  finstilt: 'Ingen miljardär har medverkat, tillfrågats eller märkt något. Jeff Bezoz stavas med z med flit. Alla personer på institutionen är påhittade, inklusive tvättbjörnen. En produktion av Absurdimo, absurdimo@gmail.com.'
+  finstilt: 'Ingen miljardär har medverkat, tillfrågats eller märkt något. Beff Jezoz heter så med flit. Alla personer på institutionen är påhittade, inklusive tvättbjörnen. En produktion av Absurdimo, absurdimo@gmail.com.'
 };

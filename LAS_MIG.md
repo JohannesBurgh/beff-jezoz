@@ -1,8 +1,8 @@
-# Byggsatsen: Institutionen för tillämpad bezozologi
+# Byggsatsen: Institutionen för tillämpad jezozologi
 
 Version 0.2, 14 november 2026
 
-Det här är hela Jeff Bezoz-världen som en mapp. Öppna `index.html` i en webbläsare så startar institutionen. Inget behöver installeras och det fungerar utan internet (bara typsnitten hämtas från nätet).
+Det här är hela Beff Jezoz-världen som en mapp. Öppna `index.html` i en webbläsare så startar institutionen. Inget behöver installeras och det fungerar utan internet (bara typsnitten hämtas från nätet).
 
 ## Vad som ligger i mappen
 
@@ -49,7 +49,7 @@ Det här ligger i `motor.js` och är inte flyttat till `varld.js` ännu:
 
 ## Husregler
 
-- Jeff Bezoz stavas med z.
+- Beff Jezoz heter Beff Jezoz.
 - Ingen verklig person avbildas. Institutionens personal är påhittad.
 - Tramsigare än livet, inte elakare.
 
