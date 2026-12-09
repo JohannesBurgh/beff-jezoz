@@ -2,7 +2,7 @@
 
 Institutionen för tillämpad jezozologi. En professor, ett namn, en kartong i rymden.
 
-Sajten: https://johannesburgh.github.io/jeff-bezoz/
+Sajten: https://johannesburgh.github.io/beff-jezoz/
 
 ## Gör din egen flipp
 

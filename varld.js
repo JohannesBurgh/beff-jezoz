@@ -134,6 +134,6 @@ window.JEZOZ_VARLD = {
     { nr: 'PAKET 04', rubrik: 'Tyrolerutgåvan', text: 'Samma institution, fast med hatt, hängslen och kor. Bergen växer upp ur golvet. Månen har redan sin hatt.', stampel: 'TRYCK TYROLEN' },
     { nr: 'PAKET 05', rubrik: 'Din egen flipp', text: 'Flippen och låten går att hämta här ovanför. Gör en egen musikvideo. Vem som flippar bestämmer du.', stampel: 'HÄMTA OVANFÖR' }
   ],
-  byggsats_lank: 'https://github.com/JohannesBurgh/jeff-bezoz/archive/refs/heads/main.zip',         // adressen till zip-filen. Tom rad = ingen nedladdningsknapp
+  byggsats_lank: 'https://github.com/JohannesBurgh/beff-jezoz/archive/refs/heads/main.zip',         // adressen till zip-filen. Tom rad = ingen nedladdningsknapp
   finstilt: 'Ingen miljardär har medverkat, tillfrågats eller märkt något. Beff Jezoz heter så med flit. Alla personer på institutionen är påhittade, inklusive tvättbjörnen. En produktion av Absurdimo, absurdimo@gmail.com.'
 };
