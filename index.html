@@ -128,13 +128,15 @@ pre{margin-top:14px;background:#0d0906;color:#f3dfb4;border-left:8px solid var(-
 .kop{margin-top:10px;align-self:flex-start;font-family:"Bowlby One",sans-serif;font-size:13px;border:0;cursor:pointer;padding:12px 14px 10px;border-radius:4px;
   color:var(--brun);background:var(--senap);box-shadow:0 4px 0 #8a6a1c}
 .kop:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6a1c}
+.sedelbild{display:block;margin-top:18px;width:min(100%,460px);height:auto;border-radius:3px;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.55)}
 .ideer{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;max-width:40em}
 .ideer span{font-family:"Courier Prime",monospace;font-weight:700;font-size:12.5px;background:var(--gradde);color:var(--brun);padding:6px 9px 4px;border-radius:2px}
 .ideer span:nth-child(odd){transform:rotate(-1.5deg)}.ideer span:nth-child(even){transform:rotate(1.2deg)}
 #knappar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding-top:26px}
 #knappar button{max-width:none;padding:11px 6px 9px;font-size:12.5px}
 section{padding-bottom:190px}
-@media (min-width:760px){#knappar{grid-template-columns:repeat(6,150px);justify-content:center}section{padding-bottom:150px}}
+#knappar .sedelk{grid-column:1/-1;background:#b9dfc0;box-shadow:0 4px 0 #23553a;color:#1d4a32}
+@media (min-width:760px){#knappar{grid-template-columns:repeat(7,136px);justify-content:center}#knappar .sedelk{grid-column:auto}section{padding-bottom:150px}}
 #stor{position:fixed;inset:0;z-index:4;will-change:transform,opacity;display:grid;place-items:center;pointer-events:none;opacity:0;text-align:center;
   font-family:"Bowlby One",sans-serif;font-size:clamp(64px,24vw,230px);line-height:.9;color:var(--gradde);
   text-shadow:0 .05em 0 var(--orange),0 .1em 0 var(--brun),0 .16em 0 rgba(0,0,0,.45)}
@@ -228,7 +230,9 @@ section{scroll-snap-align:start}
   <div class="hamtrad">
     <a class="kop" href="material/flippen/flippen_hela.mp3" download>HÄMTA FLIPPEN</a>
     <a class="kop" href="lat/beff_jezoz_gubbe.mp3" download>HÄMTA LÅTEN</a>
+    <a class="kop" id="hamtasedel" href="#">HÄMTA EN JEZOZ-DOLLAR</a>
   </div>
+  <img id="sedelbild" class="sedelbild" alt="En jezoz-dollar, institutionens egen valuta" width="900" height="396">
   <div class="ideer"><span>TANDLÄKAREN SOM FLIPPAR</span><span>KOMMUNFULLMÄKTIGE I GABBER</span><span>BOSTADSRÄTTSFÖRENINGENS ÅRSSTÄMMA</span><span>DIN KATT</span><span>DIN EGEN ARBETSPLATS</span></div>
 </section>
 <section id="slapp">
@@ -247,11 +251,12 @@ section{scroll-snap-align:start}
   <button id="raket">RAKET</button>
   <button id="kartong">KARTONGER</button>
   <button id="balett">BALETT</button>
+  <button id="sedel" class="sedelk">SEDELREGN</button>
 </div>
 <div id="fel">3D-scenen kunde inte starta i den här webbläsaren.</div>
 
 <script src="three.min.js"></script>
-<script src="varld.js?v=20261209b"></script>
-<script src="motor.js?v=20261209b"></script>
+<script src="varld.js?v=20261209c"></script>
+<script src="motor.js?v=20261209c"></script>
 </body>
 </html>
