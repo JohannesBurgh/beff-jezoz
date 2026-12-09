@@ -21,7 +21,12 @@ window.JEZOZ_VARLD = {
   bonus: [
   ],
 
-  staty: { skylt: ['BEFF', 'JEZOZ'] },   // namnskylten på statyns sockel
+  staty: { skylt: ['BEFF', 'JEZOZ'] },
+
+  /* ---------- SEDELREGNET ----------  institutionens egen valuta. Syns när man trycker SEDELREGN och kan hämtas som bild längre ner */
+  sedel: { namn: 'JEZOZ', valor: '1', motto: 'VI LITAR PÅ BEFF', utfardare: 'Institutionen för tillämpad jezozologi',
+           nummer: 'JZ 0000024 Ö', giltig: 'GÄLLER ENDAST I RUM 24', utrop: 'KA-CHING', forsta_molnet: 70, per_tryck: 26, filnamn: 'jezoz-dollar' },
+  max_sedlar: 420,                 // fler sedlar än så samtidigt: de äldsta försvinner   // namnskylten på statyns sockel
 
   /* ---------- LÅTEN ----------
      fil:  ljudfilen. bpm: tempot.

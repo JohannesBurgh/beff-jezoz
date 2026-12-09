@@ -411,7 +411,7 @@ var ladIM=new T.InstancedMesh(ladGeo,mKartong,LMAX), tejpIM=new T.InstancedMesh(
 var LD=new T.Object3D(), LM=new T.Matrix4(), TEJP=new T.Matrix4().compose(new T.Vector3(0,.46,0),new T.Quaternion(),new T.Vector3(1.03,.1,.32));
 function slappLada(){if(lador.length>=LMAX){lador.shift();}var st=rnd(.34,.78);
   lador.push({p:new T.Vector3(rnd(-6.6,6.6),rnd(9,15),rnd(-3.8,4.3)),r:new T.Euler(rnd(0,3),rnd(0,3),rnd(0,3)),s:st,h:st*rnd(.7,1),vx:rnd(-2,2),vy:rnd(-3,0),vz:rnd(-2,2),wx:rnd(-5,5),wz:rnd(-5,5),bort:0});}
-function rensaLador(){lador.forEach(function(l){l.bort=1;l.vy=rnd(9,16);});tryck=0;}
+function rensaLador(){lador.forEach(function(l){l.bort=1;l.vy=rnd(9,16);});tryck=0;if(typeof rensaSedlar==='function'){rensaSedlar();}}
 $('kartong').onclick=function(){ljudmotor();var nuT=performance.now()/1000;
   /* en ny serie börjar efter en paus eller ett lägesbyte: då blir det ett stort drop med LEVERANS */
   if(nuT-senTryck>(V.serie_paus||5)){tryck=0;}senTryck=nuT;tryck++;
@@ -422,6 +422,48 @@ $('kartong').onclick=function(){ljudmotor();var nuT=performance.now()/1000;
 /* stolbaletten */
 var balett=false, balK=0, bBa=$('balett'), hemStol=stolar.map(function(st){return [st.position.x,st.position.z,st.rotation.y];});
 bBa.onclick=function(){rensaLador();balett=!balett;bBa.classList.toggle('pa',balett);if(balett){ljudmotor();stor('BALETT');valj(K_OVAN,16);markera(-1);}};
+/* sedelregnet: institutionens egen valuta, jezoz-dollar, trycks i rum 24. Varje tryck släpper ett moln av sedlar som fladdrar ner och blir liggande */
+var SV=V.sedel||{};
+function ritaSedel(g,w,h){var u=w/1000;
+  var gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#d4ecd2');gr.addColorStop(.5,'#b9dfc0');gr.addColorStop(1,'#cfe7c9');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.strokeStyle='rgba(35,85,58,.16)';g.lineWidth=1.2*u;
+  for(var k=0;k<46;k++){g.beginPath();for(var x=0;x<=w;x+=8*u){var y=h*.5+Math.sin(x/(38*u)+k*.55)*h*.36*Math.cos(k*.21)+Math.cos(x/(91*u)-k)*14*u;x?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
+  g.strokeStyle='#23553a';g.lineWidth=14*u;g.strokeRect(14*u,14*u,w-28*u,h-28*u);g.lineWidth=3*u;g.strokeRect(36*u,36*u,w-72*u,h-72*u);
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#1d4a32';
+  /* hörnsiffror */
+  g.font='900 '+(86*u)+'px "Bowlby One",Impact,sans-serif';[[100,105],[w/u-100,105],[100,h/u-100],[w/u-100,h/u-100]].forEach(function(p){g.fillText(SV.valor||'1',p[0]*u,p[1]*u);});
+  /* porträttovalen: statyn med kartonghuvud */
+  var cx=w*.5,cy=h*.5;g.save();g.beginPath();g.ellipse(cx,cy,104*u,120*u,0,0,7);g.fillStyle='#e9f3df';g.fill();g.lineWidth=7*u;g.strokeStyle='#23553a';g.stroke();g.clip();
+  g.fillStyle='#2e6b47';g.beginPath();g.moveTo(cx-110*u,cy+130*u);g.quadraticCurveTo(cx,cy+28*u,cx+110*u,cy+130*u);g.fill();
+  g.fillStyle='#c9a06a';g.fillRect(cx-54*u,cy-80*u,108*u,102*u);g.strokeStyle='#5a3a1e';g.lineWidth=5*u;g.strokeRect(cx-54*u,cy-80*u,108*u,102*u);
+  g.fillStyle='#a97c44';g.fillRect(cx-56*u,cy-80*u,112*u,14*u);
+  g.fillStyle='#2a1a10';g.beginPath();g.arc(cx-21*u,cy-32*u,7*u,0,7);g.arc(cx+21*u,cy-32*u,7*u,0,7);g.fill();
+  g.lineWidth=6*u;g.beginPath();g.arc(cx,cy-10*u,23*u,.15*Math.PI,.85*Math.PI);g.stroke();g.restore();
+  /* texter */
+  g.fillStyle='#1d4a32';g.font='700 '+(25*u)+'px "Courier Prime",monospace';g.fillText((SV.utfardare||'INSTITUTIONEN FÖR TILLÄMPAD JEZOZOLOGI').toUpperCase(),cx,70*u,w*.72);
+  g.font='900 '+(64*u)+'px "Bowlby One",Impact,sans-serif';
+  g.save();g.translate(w*.21,cy);g.fillText(SV.namn||'JEZOZ',0,-22*u,250*u);g.font='900 '+(40*u)+'px "Bowlby One",Impact,sans-serif';g.fillText('DOLLAR',0,32*u,250*u);g.restore();
+  g.font='900 '+(130*u)+'px "Bowlby One",Impact,sans-serif';g.fillText(SV.valor||'1',w*.79,cy-6*u);
+  g.font='700 '+(26*u)+'px "Courier Prime",monospace';g.fillText(SV.motto||'VI LITAR PÅ BEFF',cx,h-68*u,w*.6);
+  g.font='700 '+(19*u)+'px "Courier Prime",monospace';g.fillStyle='#8a2a1c';g.fillText(SV.nummer||'JZ 0000024 Ö',w*.21,cy+80*u,210*u);
+  g.fillStyle='#1d4a32';g.fillText(SV.giltig||'GÄLLER ENDAST I RUM 24',w*.79,cy+80*u,190*u);}
+var tSedel=tex(512,220,ritaSedel), mSedel=new T.MeshLambertMaterial({map:tSedel,side:T.DoubleSide});
+var SMAX=V.max_sedlar||420, sedIM=new T.InstancedMesh(new T.PlaneGeometry(.66,.29),mSedel,SMAX);
+sedIM.count=0;sedIM.frustumCulled=false;sedIM.receiveShadow=true;sedIM.castShadow=false;sedIM.instanceMatrix.setUsage(T.DynamicDrawUsage);rum.add(sedIM);
+var sedlar=[], sedTryck=0, sedSen=0, SD=new T.Object3D(), bSe=$('sedel');
+function slappSedel(){if(sedlar.length>=SMAX){sedlar.shift();}
+  sedlar.push({p:new T.Vector3(rnd(-7,7),rnd(5.5,11),rnd(-4.2,4.4)),vy:-rnd(.6,1.4),fas:rnd(0,6.3),fr:rnd(1.6,3.2),ry:rnd(0,6.3),ligger:0,bort:0,sk:rnd(.85,1.15)});}
+function rensaSedlar(){sedlar.forEach(function(s){s.bort=1;s.vy=rnd(6,11);});sedTryck=0;}
+function kaching(){if(!ac){return;}var t=ac.currentTime+.01;pip(1319,t,.07,.18,'square');pip(1760,t+.07,.22,.16,'square');pip(2637,t+.08,.18,.06,'triangle');}
+if(bSe){bSe.onclick=function(){ljudmotor();var nuT=performance.now()/1000;if(nuT-sedSen>(V.serie_paus||5)){sedTryck=0;}sedSen=nuT;sedTryck++;
+  var antal=sedTryck===1?(SV.forsta_molnet||70):(SV.per_tryck||26);for(var q=0;q<antal;q++){slappSedel();}
+  kaching();if(sedTryck===1){setTimeout(kaching,140);stor(SV.utrop||'KA-CHING');valj(0,16);markera(-1);}};}
+function sedelBild(w){var c=document.createElement('canvas');c.width=w;c.height=Math.round(w*.44);ritaSedel(c.getContext('2d'),c.width,c.height);return c;}
+var hSe=$('hamtasedel');if(hSe){hSe.onclick=function(e){e.preventDefault();var c=sedelBild(2000);
+  function spara(href){var a=document.createElement('a');a.href=href;a.download=(SV.filnamn||'jezoz-dollar')+'.png';document.body.appendChild(a);a.click();a.remove();}
+  if(c.toBlob){c.toBlob(function(b){var u=URL.createObjectURL(b);spara(u);setTimeout(function(){URL.revokeObjectURL(u);},4000);},'image/png');}else{spara(c.toDataURL('image/png'));}};}
+function sedelForhand(){var im=$('sedelbild');if(im){try{im.src=sedelBild(900).toDataURL('image/jpeg',.9);}catch(e){}}}
+sedelForhand();
 
 /* ---------- scroll: lugn helbild medan man läser, sedan börjar kamerorna växla igen ---------- */
 var merEl=$('mer');
@@ -488,6 +530,19 @@ function bild(){
   for(var lj=0;lj<lador.length;lj++){var L2=lador[lj];LD.position.copy(L2.p);LD.rotation.copy(L2.r);LD.scale.set(L2.s,L2.h,L2.s);LD.updateMatrix();
     ladIM.setMatrixAt(lj,LD.matrix);LM.multiplyMatrices(LD.matrix,TEJP);tejpIM.setMatrixAt(lj,LM);}
   ladIM.count=tejpIM.count=lador.length;if(lador.length){ladIM.instanceMatrix.needsUpdate=true;tejpIM.instanceMatrix.needsUpdate=true;}
+  /* sedelregn: fladdrar i sidled, vänder sig i luften, landar platt på golvet eller bordet. Folk som dansar sparkar upp dem igen */
+  for(var si=sedlar.length-1;si>=0;si--){var S2=sedlar[si], sp=S2.p;
+    if(S2.bort){S2.vy+=dt*20;sp.y+=S2.vy*dt;S2.ry+=dt*6;if(sp.y>40){sedlar.splice(si,1);}continue;}
+    if(!S2.ligger){var fl2=nu*S2.fr+S2.fas;sp.x+=Math.sin(fl2)*.9*dt;sp.z+=Math.cos(fl2*.7)*.5*dt;sp.y+=S2.vy*dt;S2.vy=Math.max(S2.vy-dt*3,-1.1-Math.abs(Math.sin(fl2))*.6);S2.ry+=dt*1.5;
+      var ytaY=(Math.abs(sp.x)<3.25&&Math.abs(sp.z)<.9)?1.04:.02;if(Math.abs(sp.x)>7.9||sp.z<-4.9){ytaY=-99;}
+      if(sp.y<=ytaY){sp.y=ytaY+(si%7)*.002;S2.ligger=1;}if(sp.y<-30){sedlar.splice(si,1);continue;}}
+    else{for(var fj=0;fj<folk.length;fj++){var fq=folk[fj].g.position, ex2=sp.x-fq.x, ez2=sp.z-fq.z;
+      if(ex2*ex2+ez2*ez2<.3&&Math.abs(sp.y-fq.y)<.4&&(nytt||G)){S2.ligger=0;S2.vy=rnd(2.2,3.6);sp.y+=.05;sp.x+=ex2*.4;sp.z+=ez2*.4;break;}}
+      if(nytt&&G&&Math.random()<.15){S2.ligger=0;S2.vy=rnd(1.5,3);sp.y+=.05;}}}
+  for(var sj=0;sj<sedlar.length;sj++){var S3=sedlar[sj], fl3=nu*S3.fr+S3.fas;SD.position.copy(S3.p);
+    if(S3.ligger){SD.rotation.set(-Math.PI/2,0,S3.ry);}else{SD.rotation.set(Math.sin(fl3)*1.1-.4,S3.ry,Math.cos(fl3*1.3)*.7);}
+    SD.scale.setScalar(S3.sk);SD.updateMatrix();sedIM.setMatrixAt(sj,SD.matrix);}
+  sedIM.count=sedlar.length;if(sedlar.length){sedIM.instanceMatrix.needsUpdate=true;}
   stolar.forEach(function(st,n){if(balK>.5&&n<linje.length){return;}st.rotation.y+=dt*(G?8:(n%2?.5:-.5))*(tyrol||G?1:.25);});
   bjornar.forEach(function(bj){var u=Math.max(0,Math.sin(db*Math.PI/2+bj.off*1.6));bj.hd.position.y=.55+u*.75;bj.hd.rotation.z=Math.sin(db*Math.PI+bj.off)*.3;bj.hd.rotation.y=Math.sin(nu+bj.off)*.5;});
   staty.scale.setScalar(1+puls*(G?.08:.02));staty.rotation.y=.45+(G?Math.sin(nu*30)*.06:0);
@@ -563,7 +618,7 @@ function portratt(){if(!utanBild.length){return;}var R=240, rt=new T.WebGLRender
 scene.traverse(function(o){if(o.isMesh&&o.castShadow&&!o.isInstancedMesh){if(!o.geometry.boundingSphere){o.geometry.computeBoundingSphere();}
   var sk=new T.Vector3();o.getWorldScale(sk);if(o.geometry.boundingSphere.radius*Math.max(sk.x,sk.y,sk.z)<.16){o.castShadow=false;}}});
 valj(0,8);
-if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){ritaTavla(tTavla.image.getContext('2d'),1024,400);tTavla.needsUpdate=true;});}
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(function(){ritaTavla(tTavla.image.getContext('2d'),1024,400);tTavla.needsUpdate=true;ritaSedel(tSedel.image.getContext('2d'),512,220);tSedel.needsUpdate=true;sedelForhand();});}
 setTimeout(portratt,60);
 setTimeout(function(){try{LD.position.set(0,-200,0);LD.scale.set(1,1,1);LD.rotation.set(0,0,0);LD.updateMatrix();ladIM.setMatrixAt(0,LD.matrix);tejpIM.setMatrixAt(0,LD.matrix);
   ladIM.count=tejpIM.count=1;ladIM.instanceMatrix.needsUpdate=tejpIM.instanceMatrix.needsUpdate=true;renderer.compile(scene,cam);}catch(e){}},120);
